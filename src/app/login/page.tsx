@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountCheck } from "~/components/account-check";
 import { AuthIntro } from "~/components/auth-intro";
 import { GoogleSignInButton } from "~/components/google-sign-in-button";
 import { Button } from "~/components/ui/button";
@@ -19,10 +20,12 @@ export default async function LoginPage({
   const id = opportunityId(opportunity);
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm flex-col justify-center gap-6 px-4">
+    <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm flex-col justify-center gap-5 px-4 py-10">
       <AuthIntro id={id} />
 
-      <GoogleSignInButton opportunity={id} />
+      <AccountCheck opportunity={id} googleOnly>
+        <GoogleSignInButton opportunity={id} />
+      </AccountCheck>
 
       <div className="flex items-center gap-3">
         <Separator className="flex-1" />

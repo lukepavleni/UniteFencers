@@ -36,8 +36,21 @@ export function validateProfileInput(input: ProfileInput): string | null {
     }
 
     const dob = new Date(`${input.dateOfBirth}T00:00:00`);
-    if (Number.isNaN(dob.getTime()) || dob > new Date()) {
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(input.dateOfBirth) ||
+      Number.isNaN(dob.getTime()) ||
+      dob.getDate() !== Number(input.dateOfBirth.slice(-2)) ||
+      dob > new Date()
+    ) {
       return "Please enter a valid date of birth.";
+    }
+
+    const age = getCurrentAge(input.dateOfBirth);
+    if (age < 13) {
+      return "Accounts are for ages 13 and up. Ask a parent or guardian to contact the volunteer host for you.";
+    }
+    if (age >= 18) {
+      return "If you’re 18 or older, select Parent / Adult.";
     }
   }
 

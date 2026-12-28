@@ -63,7 +63,7 @@ export function ProfileForm({
             Select one
           </option>
           <option value="adult">Parent / Adult</option>
-          <option value="minor">Minor</option>
+          <option value="minor">Minor (13–17)</option>
         </Select>
       </div>
 
@@ -73,11 +73,15 @@ export function ProfileForm({
           <Input
             id="dateOfBirth"
             name="dateOfBirth"
+            aria-describedby="age-guidance"
             type="date"
             required
             value={dateOfBirth}
             onChange={(event) => setDateOfBirth(event.target.value)}
           />
+          <p id="age-guidance" className="text-sm text-muted-foreground">
+            Ages 13–17 need a parent or guardian’s permission.
+          </p>
         </div>
       )}
 

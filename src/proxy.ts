@@ -32,9 +32,14 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
-  const isOnboardingExempt = ["/onboarding", "/login", "/signup", "/auth"].some(
-    (path) => pathname.startsWith(path),
-  );
+  const isOnboardingExempt = [
+    "/onboarding",
+    "/login",
+    "/signup",
+    "/auth",
+    "/privacy",
+    "/terms",
+  ].some((path) => pathname === path || pathname.startsWith(path + "/"));
 
   if (
     user &&

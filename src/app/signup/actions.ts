@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { env } from "~/env";
+import { BROWSE_ONLY_COOKIE, canCreateAccount } from "~/lib/account-age";
 import {
   afterAuth,
   opportunityId,
@@ -14,6 +15,17 @@ import { createClient } from "~/lib/supabase/server";
 
 export async function signup(formData: FormData) {
   const id = opportunityId(formData.get("opportunity"));
+  const jar = await cookies();
+  if (
+    jar.get(BROWSE_ONLY_COOKIE)?.value === "1" ||
+    !canCreateAccount(formData.get("ageGroup"), formData.get("permission") === "on")
+  ) {
+    redirectWithMessage(
+      withOpportunity("/signup", id),
+      "Please check the account age and permission requirements.",
+    );
+  }
+
   const supabase = await createClient();
   const requestHeaders = await headers();
   const origin = requestHeaders.get("origin") ?? requestHeaders.get("referer");
@@ -41,7 +53,6 @@ export async function signup(formData: FormData) {
   }
 
   // Some email templates send a fixed confirmation URL without a query.
-  const jar = await cookies();
   jar.set("uf_signup_opportunity", id ?? "", {
     path: "/auth/confirm",
     maxAge: id ? 3600 : 0,
