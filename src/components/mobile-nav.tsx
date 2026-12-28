@@ -15,6 +15,7 @@ interface MobileNavProps {
 
 const SIGNED_IN_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/explore", label: "Explore" },
   { href: "/trips", label: "My Trips" },
   { href: "/service-hours", label: "Service Hours" },
 ];

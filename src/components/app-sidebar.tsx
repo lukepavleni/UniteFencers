@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Heart, Home, MapPin, User } from "lucide-react";
+import { Clock, Compass, Heart, Home, MapPin, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "~/components/ui/button";
@@ -8,6 +8,7 @@ import { cn } from "~/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home },
+  { href: "/explore", label: "Explore", icon: Compass },
   { href: "/trips", label: "My Trips", icon: MapPin },
   { href: "/service-hours", label: "Service Hours", icon: Clock },
   { href: "/mission", label: "Our Mission", icon: Heart },

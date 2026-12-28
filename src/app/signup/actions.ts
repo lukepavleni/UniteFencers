@@ -1,14 +1,22 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { env } from "~/env";
+import {
+  afterAuth,
+  opportunityId,
+  withOpportunity,
+} from "~/lib/opportunity-return";
 import { redirectWithMessage } from "~/lib/redirect-with-message";
 import { createClient } from "~/lib/supabase/server";
 
 export async function signup(formData: FormData) {
+  const id = opportunityId(formData.get("opportunity"));
   const supabase = await createClient();
-  const origin = (await headers()).get("origin");
+  const requestHeaders = await headers();
+  const origin = requestHeaders.get("origin") ?? requestHeaders.get("referer");
 
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
@@ -17,18 +25,32 @@ export async function signup(formData: FormData) {
     email,
     password,
     options: {
-      emailRedirectTo: `${origin}/auth/confirm`,
+      emailRedirectTo: origin
+        ? new URL(withOpportunity("/auth/confirm", id), origin).href
+        : undefined,
     },
   });
 
   if (error) {
-    redirectWithMessage("/signup", error.message);
+    redirectWithMessage(withOpportunity("/signup", id), error.message);
   }
 
   if (data.session) {
     revalidatePath("/", "layout");
-    redirect("/");
+    redirect(afterAuth(id));
   }
 
-  redirectWithMessage("/signup", "Check your email to confirm your account.");
+  // Some email templates send a fixed confirmation URL without a query.
+  const jar = await cookies();
+  jar.set("uf_signup_opportunity", id ?? "", {
+    path: "/auth/confirm",
+    maxAge: id ? 3600 : 0,
+    sameSite: "lax",
+    httpOnly: true,
+    secure: env.NODE_ENV === "production",
+  });
+  redirectWithMessage(
+    withOpportunity("/signup", id),
+    "Check your email to confirm your account.",
+  );
 }

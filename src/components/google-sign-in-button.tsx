@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useRef, useState } from "react";
 import { env } from "~/env";
+import { afterAuth } from "~/lib/opportunity-return";
 import { createClient } from "~/lib/supabase/client";
 
 interface GoogleCredentialResponse {
@@ -34,8 +35,10 @@ declare global {
 }
 
 export function GoogleSignInButton({
+  opportunity,
   text = "signin_with",
 }: {
+  opportunity?: string;
   text?: "signin_with" | "signup_with";
 }) {
   const buttonRef = useRef<HTMLDivElement>(null);
@@ -60,7 +63,7 @@ export function GoogleSignInButton({
           return;
         }
 
-        router.push("/");
+        router.push(afterAuth(opportunity));
         router.refresh();
       },
     });
@@ -79,7 +82,7 @@ export function GoogleSignInButton({
       <Script
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"
-        onLoad={handleScriptLoad}
+        onReady={handleScriptLoad}
       />
       <div ref={buttonRef} className="flex w-full justify-center" />
       {error && <p className="text-sm text-destructive">{error}</p>}

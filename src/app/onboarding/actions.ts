@@ -3,17 +3,22 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "~/lib/auth";
+import { afterAuth, withOpportunity } from "~/lib/opportunity-return";
 import { parseProfileInput, validateProfileInput } from "~/lib/profile";
 import { redirectWithMessage } from "~/lib/redirect-with-message";
 import { createClient } from "~/lib/supabase/server";
 
-export async function completeOnboarding(formData: FormData) {
+export async function completeOnboarding(
+  opportunity: string | undefined,
+  formData: FormData,
+) {
+  const retry = withOpportunity("/onboarding", opportunity);
   const user = await requireUser();
 
   const input = parseProfileInput(formData);
   const validationError = validateProfileInput(input);
   if (validationError) {
-    redirectWithMessage("/onboarding", validationError);
+    redirectWithMessage(retry, validationError);
   }
 
   const supabase = await createClient();
@@ -28,7 +33,7 @@ export async function completeOnboarding(formData: FormData) {
   );
 
   if (error) {
-    redirectWithMessage("/onboarding", error.message);
+    redirectWithMessage(retry, error.message);
   }
 
   const { error: updateUserError } = await supabase.auth.updateUser({
@@ -36,9 +41,9 @@ export async function completeOnboarding(formData: FormData) {
   });
 
   if (updateUserError) {
-    redirectWithMessage("/onboarding", updateUserError.message);
+    redirectWithMessage(retry, updateUserError.message);
   }
 
   revalidatePath("/", "layout");
-  redirect("/");
+  redirect(afterAuth(opportunity));
 }

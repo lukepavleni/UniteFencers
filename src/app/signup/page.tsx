@@ -1,29 +1,27 @@
 import Link from "next/link";
+import { AuthIntro } from "~/components/auth-intro";
 import { GoogleSignInButton } from "~/components/google-sign-in-button";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { PasswordInput } from "~/components/ui/password-input";
 import { Separator } from "~/components/ui/separator";
+import { opportunityId, withOpportunity } from "~/lib/opportunity-return";
 import { signup } from "./actions";
 
 export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string }>;
+  searchParams: Promise<{ message?: string; opportunity?: string }>;
 }) {
-  const { message } = await searchParams;
+  const { message, opportunity } = await searchParams;
+  const id = opportunityId(opportunity);
 
   return (
     <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm flex-col justify-center gap-6 px-4">
-      <div className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Sign up</h1>
-        <p className="text-sm text-muted-foreground">
-          Create an account to get started.
-        </p>
-      </div>
+      <AuthIntro id={id} signup />
 
-      <GoogleSignInButton text="signup_with" />
+      <GoogleSignInButton opportunity={id} text="signup_with" />
 
       <div className="flex items-center gap-3">
         <Separator className="flex-1" />
@@ -32,6 +30,7 @@ export default async function SignupPage({
       </div>
 
       <form action={signup} className="flex flex-col gap-4">
+        {id && <input type="hidden" name="opportunity" value={id} />}
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="email">Email</Label>
           <Input
@@ -63,7 +62,7 @@ export default async function SignupPage({
       <p className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
         <Link
-          href="/login"
+          href={withOpportunity("/login", id)}
           className="font-medium text-foreground underline-offset-4 hover:underline"
         >
           Sign in

@@ -10,8 +10,8 @@ const SIGNED_IN_LINKS = [
   { href: "/service-hours", label: "Service Hours" },
 ];
 
-// These 3 routes render AppSidebar instead, so the top nav stays clear there.
-const SHELL_ROUTES = new Set(["/", "/trips", "/service-hours"]);
+// These routes render AppSidebar instead, so the top nav stays clear there.
+const SHELL_ROUTES = new Set(["/", "/explore", "/trips", "/service-hours"]);
 
 export function NavLinks() {
   const pathname = usePathname();

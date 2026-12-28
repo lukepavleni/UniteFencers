@@ -2,17 +2,19 @@ import { redirect } from "next/navigation";
 import { completeOnboarding } from "~/app/onboarding/actions";
 import { ProfileForm } from "~/components/profile-form";
 import { requireUser } from "~/lib/auth";
+import { afterAuth, opportunityId } from "~/lib/opportunity-return";
 
 export default async function OnboardingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string }>;
+  searchParams: Promise<{ message?: string; opportunity?: string }>;
 }) {
-  const { message } = await searchParams;
+  const { message, opportunity } = await searchParams;
+  const id = opportunityId(opportunity);
   const user = await requireUser();
 
   if (user.user_metadata?.onboarding_complete === true) {
-    redirect("/");
+    redirect(afterAuth(id));
   }
 
   return (
@@ -27,7 +29,7 @@ export default async function OnboardingPage({
       </div>
 
       <ProfileForm
-        action={completeOnboarding}
+        action={completeOnboarding.bind(null, id)}
         submitLabel="Finish setup"
         message={message}
         defaultValues={{
