@@ -174,7 +174,7 @@ function Listing({
           {[city, distance].filter(Boolean).join(" · ")}
         </p>
       )}
-      {row.description && <p className="mt-3 text-sm leading-relaxed">{row.description}</p>}
+      {row.description && <p className="mt-3 text-sm leading-relaxed">{row.description.replaceAll(" -- ", " — ")}</p>}
       <div className="mt-4 grid grid-cols-[1fr_auto] items-start border-t pt-4">
         {details.length > 0 && (
           <details open={selected || undefined} className="group col-span-2 col-start-1 row-start-1 min-w-0">

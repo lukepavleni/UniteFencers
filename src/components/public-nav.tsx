@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Button } from "~/components/ui/button";
+import { withOpportunity } from "~/lib/opportunity-return";
 import { cn } from "~/lib/utils";
 
 const pages = [
@@ -35,5 +37,21 @@ export function PublicNav() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+
+// The header is shared across routes. Read the current choice on navigation.
+export function GuestAccountLinks() {
+  const id = useSearchParams().get("opportunity");
+  return (
+    <div className="flex shrink-0 items-center sm:gap-2">
+      <Button asChild variant="ghost" size="sm">
+        <Link href={withOpportunity("/login", id)}>Sign In</Link>
+      </Button>
+      <Button asChild size="sm">
+        <Link href={withOpportunity("/signup", id)}>Sign Up</Link>
+      </Button>
+    </div>
   );
 }

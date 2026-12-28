@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { AccountMenu } from "~/components/account-menu";
 import { MobileNav } from "~/components/mobile-nav";
 import { NavLinks } from "~/components/nav-links";
-import { Button } from "~/components/ui/button";
+import { GuestAccountLinks } from "~/components/public-nav";
 import { isAdmin } from "~/lib/admin";
 import { getCurrentUser } from "~/lib/auth";
 import { createClient } from "~/lib/supabase/server";
@@ -27,7 +28,7 @@ export async function Navbar() {
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-1 text-sm font-bold sm:gap-2 sm:text-lg tracking-tight"
+            className="flex shrink-0 items-center gap-1 text-sm font-bold tracking-tight sm:gap-2 sm:text-lg"
           >
             <Image
               src="/logo.png"
@@ -56,14 +57,9 @@ export async function Navbar() {
             <MobileNav user={user} isAdmin={admin} signOutAction={signOut} />
           </div>
         ) : (
-          <div className="flex shrink-0 items-center gap-0 sm:gap-2">
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/login">Sign In</Link>
-            </Button>
-            <Button asChild size="sm">
-              <Link href="/signup">Sign Up</Link>
-            </Button>
-          </div>
+          <Suspense fallback={null}>
+            <GuestAccountLinks />
+          </Suspense>
         )}
       </div>
     </nav>
