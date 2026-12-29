@@ -16,6 +16,7 @@ import { FencingSchedulePanel } from "~/components/fencing-schedule-panel";
 import { NacSwitcher } from "~/components/nac-switcher";
 import { OpportunityFilters } from "~/components/opportunity-filters";
 import { PlanStatusPanel } from "~/components/plan-status-panel";
+import { CityPhoto, SitePhoto } from "~/components/site-photo";
 import { StatCardRow } from "~/components/stat-card-row";
 import { Button } from "~/components/ui/button";
 import { VolunteerOpportunityCard } from "~/components/volunteer-opportunity-card";
@@ -61,18 +62,21 @@ const BENEFITS = [
   {
     icon: MapPin,
     tone: "sky",
+    photo: "donations",
     title: "Opportunities near the venue",
     body: "Browse volunteer events sorted by distance from your tournament.",
   },
   {
     icon: CalendarCheck,
     tone: "emerald",
+    photo: "fencing",
     title: "Fits your fencing schedule",
     body: "Add your bouts and free days so service never clashes with fencing.",
   },
   {
     icon: Clock,
     tone: "violet",
+    photo: "support",
     title: "Track your service hours",
     body: "Save plans, log hours after the trip, and get them confirmed.",
   },
@@ -169,7 +173,7 @@ export async function Dashboard({
             asChild
             variant="cta"
             size="cta"
-            className="transition-transform hover:scale-105"
+            className="h-auto max-w-full whitespace-normal text-center transition-transform hover:scale-105"
           >
             <Link
               href={`/trips/new?nac=${encodeURIComponent(selectedNacName)}`}
@@ -185,12 +189,17 @@ export async function Dashboard({
             What you'll get
           </h2>
           <div className="grid gap-4 md:grid-cols-3">
-            {BENEFITS.map(({ icon: Icon, tone, title, body }) => (
+            {BENEFITS.map(({ icon: Icon, tone, photo, title, body }) => (
               <div
                 key={title}
-                className={`flex flex-col gap-3 rounded-xl border p-5 ${BENEFIT_STYLES[tone]}`}
+                className={`flex flex-col gap-3 overflow-hidden rounded-xl border p-5 ${BENEFIT_STYLES[tone]}`}
               >
-                <span className="flex size-10 items-center justify-center rounded-xl text-white shadow-sm">
+                <SitePhoto
+                  photo={photo}
+                  className="relative -mx-5 -mt-5 block h-32"
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                />
+                <span className="relative -mt-9 flex size-10 items-center justify-center rounded-xl text-white shadow-sm">
                   <Icon className="size-5" />
                 </span>
                 <p className="font-semibold">{title}</p>
@@ -210,12 +219,13 @@ export async function Dashboard({
                 key={nac.name}
                 href={`/?nac=${encodeURIComponent(nac.name)}`}
                 className={cn(
-                  "flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+                  "flex flex-col gap-1 overflow-hidden rounded-xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
                   nac.name === selectedNacName
                     ? "border-brand ring-2 ring-brand/20"
                     : "border-border",
                 )}
               >
+                <CityPhoto city={nac.city} className="relative -mx-4 -mt-4 mb-3 block h-28" />
                 <p className="font-semibold">{nac.name}</p>
                 <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <MapPin className="size-3.5" />

@@ -43,6 +43,7 @@ export default async function ServiceHoursPage() {
     <AppShell>
       <main className="flex flex-col gap-8 py-4">
         <PageHeader
+          photo="service"
           icon={Clock}
           title="Service Hours"
           description="Track your volunteering activity across every trip."

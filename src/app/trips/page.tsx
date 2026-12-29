@@ -31,6 +31,7 @@ export default async function TripsPage({
     <AppShell>
       <main className="flex flex-col gap-8 py-4">
         <PageHeader
+          photo="travel"
           icon={MapPin}
           title="My Trips"
           description="Every fencing trip you've planned, and the volunteering saved against each one."

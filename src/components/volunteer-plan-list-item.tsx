@@ -1,3 +1,4 @@
+import { ActivityPhoto } from "~/components/activity-photo";
 import { removeVolunteerPlan } from "~/app/trips/actions";
 import { EditHoursButton } from "~/components/edit-hours-button";
 import { LogHoursButton } from "~/components/log-hours-button";
@@ -37,24 +38,27 @@ export function VolunteerPlanListItem({
         className,
       )}
     >
-      <div>
-        <p className="font-medium">{plan.opportunity_name}</p>
-        <p className="text-muted-foreground">{plan.organization}</p>
-        <p className="text-muted-foreground">
-          {when}
-          {plan.opportunity_time ? ` · ${plan.opportunity_time}` : ""}
-          {showDistance && plan.distance_from_tournament
-            ? ` · ${plan.distance_from_tournament}`
-            : ""}
-        </p>
-        {!canLogHours &&
-          plan.status === "registered" &&
-          logHoursAvailableFrom && (
-            <p className="text-xs text-muted-foreground italic">
-              You can log hours starting{" "}
-              {formatDateShort(logHoursAvailableFrom)}.
-            </p>
-          )}
+      <div className="flex min-w-0 items-center gap-3">
+        <ActivityPhoto name={plan.opportunity_name} compact />
+        <div className="min-w-0 break-words">
+          <p className="font-medium">{plan.opportunity_name}</p>
+          <p className="text-muted-foreground">{plan.organization}</p>
+          <p className="text-muted-foreground">
+            {when}
+            {plan.opportunity_time ? ` · ${plan.opportunity_time}` : ""}
+            {showDistance && plan.distance_from_tournament
+              ? ` · ${plan.distance_from_tournament}`
+              : ""}
+          </p>
+          {!canLogHours &&
+            plan.status === "registered" &&
+            logHoursAvailableFrom && (
+              <p className="text-xs text-muted-foreground italic">
+                You can log hours starting{" "}
+                {formatDateShort(logHoursAvailableFrom)}.
+              </p>
+            )}
+        </div>
       </div>
       <div className="flex items-center gap-2">
         <StatusBadge status={plan.status} />

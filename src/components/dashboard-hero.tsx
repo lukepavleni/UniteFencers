@@ -1,3 +1,5 @@
+import { SitePhoto } from "~/components/site-photo";
+import { cityPhoto } from "~/lib/site-photos";
 import { CalendarDays, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { formatDateShort } from "~/lib/trips";
@@ -19,16 +21,13 @@ export function DashboardHero({
   endDate?: string;
   actions: ReactNode;
 }) {
+  const photo = cityPhoto(city) ?? "fencing";
   return (
     <section className="relative overflow-hidden rounded-2xl bg-navy p-6 text-navy-foreground shadow-lg sm:p-8">
+      <SitePhoto key={photo} photo={photo} className="absolute inset-0" sizes="100vw" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/images/hero-hands.webp)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-r from-navy/90 via-navy/70 to-navy/40"
+        className="pointer-events-none absolute inset-0 bg-linear-to-r from-navy/95 via-navy/75 to-navy/55"
       />
 
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">

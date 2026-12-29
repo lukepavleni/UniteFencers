@@ -1,13 +1,16 @@
+import { SitePhoto } from "~/components/site-photo";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 export function PageHeader({
   icon: Icon,
+  photo,
   title,
   description,
   actions,
 }: {
   icon: LucideIcon;
+  photo?: "travel" | "service";
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -22,6 +25,12 @@ export function PageHeader({
         aria-hidden
         className="pointer-events-none absolute -bottom-20 left-1/3 size-56 rounded-full bg-tone-amber/20 blur-3xl"
       />
+      {photo && (
+        <>
+          <SitePhoto photo={photo} className="absolute inset-0" sizes="100vw" />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-r from-navy via-navy/80 to-navy/35" />
+        </>
+      )}
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur">

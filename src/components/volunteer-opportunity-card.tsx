@@ -1,3 +1,4 @@
+import { ActivityPhoto } from "~/components/activity-photo";
 import { Clock, MapPin } from "lucide-react";
 import { OpportunitySignupActions } from "~/components/opportunity-signup-actions";
 import { cn } from "~/lib/utils";
@@ -24,9 +25,12 @@ export function VolunteerOpportunityCard({
       )}
     >
       <div className="flex flex-col gap-2">
-        <div>
-          <p className="text-base font-semibold">{opportunity.event_name}</p>
-          <p className="text-muted-foreground">{opportunity.organization}</p>
+        <div className="flex min-w-0 items-center gap-3">
+          <ActivityPhoto name={opportunity.event_name} />
+          <div className="min-w-0 break-words">
+            <p className="text-base font-semibold">{opportunity.event_name}</p>
+            <p className="text-muted-foreground">{opportunity.organization}</p>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           {opportunity.duration ? (
