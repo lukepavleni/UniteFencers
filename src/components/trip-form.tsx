@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CityPhoto } from "~/components/site-photo";
 import { findNacByName, NAC_OPTIONS } from "~/app/trips/nacs";
 import { AvailabilityCalendar } from "~/components/availability-calendar";
 import { Button } from "~/components/ui/button";
@@ -125,6 +126,11 @@ export function TripForm({
           ))}
         </Select>
       </div>
+
+      <CityPhoto
+        city={findNacByName(nacName)?.city}
+        className="relative block h-28 overflow-hidden rounded-lg sm:h-36"
+      />
 
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">

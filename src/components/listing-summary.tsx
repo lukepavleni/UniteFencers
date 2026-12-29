@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { CityPhoto } from "~/components/site-photo";
 import { NAC_OPTIONS } from "~/app/trips/nacs";
 import { publicSignupUrl } from "~/lib/public-listings";
 import { createClient } from "~/lib/supabase/server";
@@ -40,7 +41,7 @@ export async function ListingSummary() {
             <Link
               key={event.name}
               href={"/explore?event=" + event.startDate}
-              className="group flex items-center gap-4 rounded-xl border border-border bg-muted/40 p-4 transition-colors hover:border-brand hover:bg-brand/5"
+              className="group flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-4 transition-colors hover:border-brand hover:bg-brand/5"
             >
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy text-2xl font-bold text-navy-foreground">
                 {count}<span className="sr-only"> {count === 1 ? "listing" : "listings"} in </span>
@@ -49,6 +50,11 @@ export async function ListingSummary() {
                 <span className="font-semibold">{event.city}</span>
                 <span className="text-sm text-muted-foreground">{event.name}</span>
               </span>
+              <CityPhoto
+                city={event.city}
+                sizes="96px"
+                className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-lg sm:block lg:hidden xl:block"
+              />
               <ArrowUpRight aria-hidden className="size-5 shrink-0 group-hover:text-brand" />
             </Link>
           );

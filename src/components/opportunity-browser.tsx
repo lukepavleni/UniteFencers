@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { CityPhoto } from "~/components/site-photo";
 import type { NacOption } from "~/app/trips/nacs";
 import { Button } from "~/components/ui/button";
 import { withOpportunity } from "~/lib/opportunity-return";
@@ -81,20 +82,26 @@ export function OpportunityBrowser({
               aria-pressed={current}
               onClick={() => choose(event)}
               className={cn(
-                "flex cursor-pointer items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-left transition-colors hover:border-brand/60 focus-visible:ring-2 focus-visible:ring-ring sm:p-5",
+                "flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-card text-left transition-colors hover:border-brand/60 focus-visible:ring-2 focus-visible:ring-ring",
                 current && "border-brand bg-brand/5 ring-1 ring-brand",
               )}
             >
-              <span className="flex flex-col gap-1">
-                <span className="text-lg font-bold tracking-tight">{event.city}</span>
-                <span className="text-sm font-medium">{event.name}</span>
-                <span className="text-sm text-foreground/75">{tournamentDates(event)}</span>
+              <CityPhoto
+                city={event.city}
+                className="relative block h-24 w-full sm:h-36"
+              />
+              <span className="flex w-full flex-1 items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4">
+                <span className="flex flex-col gap-1">
+                  <span className="text-lg font-bold tracking-tight">{event.city}</span>
+                  <span className="text-sm font-medium">{event.name}</span>
+                  <span className="text-sm text-foreground/75">{tournamentDates(event)}</span>
+                </span>
+                {current ? (
+                  <CheckCircle2 aria-hidden className="size-5 shrink-0 text-brand" />
+                ) : (
+                  <ArrowRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+                )}
               </span>
-              {current ? (
-                <CheckCircle2 aria-hidden className="size-5 shrink-0 text-brand" />
-              ) : (
-                <ArrowRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
-              )}
             </button>
           );
         })}

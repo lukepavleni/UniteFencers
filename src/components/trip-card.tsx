@@ -1,5 +1,6 @@
 import { CalendarDays, MapPin } from "lucide-react";
 import Link from "next/link";
+import { CityPhoto } from "~/components/site-photo";
 import { DeleteTripButton } from "~/components/delete-trip-button";
 import { Button } from "~/components/ui/button";
 import {
@@ -32,6 +33,7 @@ export function TripCard({
 
   return (
     <Card className="overflow-hidden border-t-4 border-t-brand shadow-sm transition-shadow hover:shadow-md">
+      <CityPhoto city={trip.city} className="relative -mt-6 block h-32" />
       <CardHeader>
         <CardTitle className="text-lg">{trip.nac_name}</CardTitle>
         <CardDescription className="flex items-center gap-1.5">

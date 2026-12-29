@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SitePhoto } from "~/components/site-photo";
 import { ListingSummary } from "~/components/listing-summary";
 import { Button } from "~/components/ui/button";
 
@@ -37,14 +38,14 @@ export function MarketingPage() {
   return (
     <main className="flex flex-col">
       <section className="relative overflow-hidden rounded-2xl bg-navy shadow-lg">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/images/hero-food-service.webp)" }}
+        <SitePhoto
+          photo="volunteering"
+          sizes="(min-width: 1440px) 1152px, (min-width: 768px) calc(100vw - 17rem), 100vw"
+          className="pointer-events-none absolute inset-0"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-linear-to-r from-navy/90 via-navy/70 to-navy/40"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-navy/95 via-navy/75 to-navy/55 sm:to-navy/20"
         />
         <div className="relative flex max-w-2xl flex-col items-center gap-4 px-6 py-8 text-center text-navy-foreground sm:items-start sm:px-10 sm:py-12 sm:text-left">
           <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">
