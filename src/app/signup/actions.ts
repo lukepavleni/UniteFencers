@@ -26,6 +26,8 @@ export async function signup(formData: FormData) {
     );
   }
 
+  // A new email sign-up supersedes any outstanding same-browser recovery.
+  if (jar.get("uf_recovery_pending")?.value) jar.delete("uf_recovery_pending");
   const supabase = await createClient();
   const requestHeaders = await headers();
   const origin = requestHeaders.get("origin") ?? requestHeaders.get("referer");

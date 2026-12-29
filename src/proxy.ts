@@ -32,6 +32,16 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
+  // Supabase can fall back to the site's root for email links.
+  if (
+    pathname === "/" &&
+    request.cookies.get("uf_recovery_pending")?.value &&
+    (request.nextUrl.searchParams.has("code") || request.nextUrl.searchParams.has("error"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/confirm";
+    return NextResponse.redirect(url);
+  }
   const isOnboardingExempt = [
     "/onboarding",
     "/login",

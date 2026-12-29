@@ -9,7 +9,8 @@ export function opportunityId(value: unknown): string | undefined {
 }
 
 export function withOpportunity(
-  path: "/explore" | "/login" | "/signup" | "/auth/confirm" | "/onboarding",
+  path: "/explore" | "/login" | "/signup" | "/auth/confirm" | "/onboarding"
+    | "/auth/forgot-password" | "/auth/reset-password",
   value: unknown,
 ) {
   const id = opportunityId(value);

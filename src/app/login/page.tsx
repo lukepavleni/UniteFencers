@@ -14,14 +14,20 @@ import { login } from "./actions";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string; opportunity?: string }>;
+  searchParams: Promise<{ message?: string; opportunity?: string; reset?: string }>;
 }) {
-  const { message, opportunity } = await searchParams;
+  const { message, opportunity, reset } = await searchParams;
   const id = opportunityId(opportunity);
 
   return (
     <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm flex-col justify-center gap-5 px-4 py-10">
       <AuthIntro id={id} />
+
+      {reset === "done" && (
+        <p role="status" className="rounded-lg bg-muted p-3 text-sm">
+          Password updated. Sign in with your new password.
+        </p>
+      )}
 
       <AccountCheck opportunity={id} googleOnly>
         <GoogleSignInButton opportunity={id} />
@@ -46,7 +52,15 @@ export default async function LoginPage({
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="password">Password</Label>
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="password">Password</Label>
+            <Link
+              href={withOpportunity("/auth/forgot-password", id)}
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
           <PasswordInput
             id="password"
             name="password"

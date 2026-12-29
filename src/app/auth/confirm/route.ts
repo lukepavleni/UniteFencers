@@ -7,6 +7,7 @@ import {
   opportunityId,
   withOpportunity,
 } from "~/lib/opportunity-return";
+import { finishRecovery } from "~/lib/supabase/recovery";
 import { redirectWithMessage } from "~/lib/redirect-with-message";
 import { createClient } from "~/lib/supabase/server";
 
@@ -16,6 +17,10 @@ export async function GET(request: NextRequest) {
   const type = searchParams.get("type") as EmailOtpType | null;
   const code = searchParams.get("code");
   const jar = await cookies();
+  const pending = jar.get("uf_recovery_pending")?.value;
+  if (type === "recovery" || (pending && !type && (code || searchParams.has("error")))) {
+    return finishRecovery(code, type === "recovery" ? token_hash : null, pending);
+  }
   const id =
     opportunityId(searchParams.get("opportunity")) ??
     opportunityId(jar.get("uf_signup_opportunity")?.value);
