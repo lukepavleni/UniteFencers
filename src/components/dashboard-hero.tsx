@@ -1,7 +1,7 @@
-import { SitePhoto } from "~/components/site-photo";
-import { cityPhoto } from "~/lib/site-photos";
 import { CalendarDays, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
+import { SitePhoto } from "~/components/site-photo";
+import { cityPhoto } from "~/lib/site-photos";
 import { formatDateShort } from "~/lib/trips";
 
 export function DashboardHero({
@@ -21,40 +21,47 @@ export function DashboardHero({
   endDate?: string;
   actions: ReactNode;
 }) {
-  const photo = cityPhoto(city) ?? "fencing";
-  return (
-    <section className="relative overflow-hidden rounded-2xl bg-navy p-6 text-navy-foreground shadow-lg sm:p-8">
-      <SitePhoto key={photo} photo={photo} className="absolute inset-0" sizes="100vw" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-r from-navy/95 via-navy/75 to-navy/55"
-      />
+  const photo = cityPhoto(city) ?? "travel";
+  const [place, state] = city?.split(", ") ?? [];
 
-      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-col gap-3">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {firstName ? `Hi ${firstName} — ` : ""}find service near your
-            fencing schedule
-          </h1>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-white/85">
-            <span className="font-semibold text-white">{nacName}</span>
-            {city ? (
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="size-4" />
-                {city}
-                {venue ? ` · ${venue}` : ""}
-              </span>
-            ) : null}
-            {startDate && endDate ? (
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="size-4" />
-                {formatDateShort(startDate)} – {formatDateShort(endDate)}
-              </span>
-            ) : null}
-          </div>
-        </div>
-        <div className="flex items-center gap-2 text-white [&_select]:font-semibold [&_select]:text-white [&_option]:text-navy">
+  return (
+    <section className="relative isolate flex min-h-72 flex-col justify-between gap-10 overflow-hidden rounded-3xl bg-navy p-5 text-white sm:p-8 xl:min-h-80 xl:p-10">
+      <SitePhoto
+        key={photo}
+        photo={photo}
+        className="absolute inset-0 -z-20 block md:left-[18%]"
+        sizes="(min-width: 1280px) 960px, 100vw"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/70 to-transparent md:from-20% md:via-navy/50 md:via-55%" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-navy/90 via-navy/20 to-transparent" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="flex min-w-0 items-center gap-2.5 text-sm font-medium wrap-anywhere">
+          <span aria-hidden className="h-0.5 w-6 shrink-0 bg-red-400" />
+          {firstName ? `Welcome, ${firstName}` : "Your tournament"}
+        </p>
+        <div className="flex items-center gap-2 [&_button]:border-white/30 [&_button]:bg-navy/75 [&_button]:text-white">
           {actions}
+        </div>
+      </div>
+      <div>
+        <h1 className="flex flex-wrap items-baseline gap-x-3 text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl">
+          {place || nacName}
+          {state && <span className="text-lg font-medium tracking-normal text-white/80">{state}</span>}
+        </h1>
+        {place && <p className="mt-2 text-base font-semibold sm:text-lg">{nacName}</p>}
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/95">
+          {startDate && endDate && (
+            <span className="inline-flex items-center gap-2">
+              <CalendarDays aria-hidden className="size-4 shrink-0" />
+              {formatDateShort(startDate)} – {formatDateShort(endDate)}
+            </span>
+          )}
+          {venue && (
+            <span className="inline-flex items-center gap-2">
+              <MapPin aria-hidden className="size-4 shrink-0" />
+              {venue}
+            </span>
+          )}
         </div>
       </div>
     </section>

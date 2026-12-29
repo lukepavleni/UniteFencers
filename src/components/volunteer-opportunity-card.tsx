@@ -1,4 +1,3 @@
-import { ActivityPhoto } from "~/components/activity-photo";
 import { Clock, MapPin } from "lucide-react";
 import { OpportunitySignupActions } from "~/components/opportunity-signup-actions";
 import { cn } from "~/lib/utils";
@@ -20,17 +19,14 @@ export function VolunteerOpportunityCard({
   return (
     <li
       className={cn(
-        "flex flex-col gap-3 rounded-xl border border-border border-l-4 border-l-brand bg-card p-5 text-sm shadow-sm transition-shadow hover:shadow-md",
+        "flex flex-col gap-3 min-w-0 rounded-2xl border bg-card p-5 text-sm leading-relaxed shadow-xs wrap-anywhere",
         className,
       )}
     >
       <div className="flex flex-col gap-2">
-        <div className="flex min-w-0 items-center gap-3">
-          <ActivityPhoto name={opportunity.event_name} />
-          <div className="min-w-0 break-words">
-            <p className="text-base font-semibold">{opportunity.event_name}</p>
-            <p className="text-muted-foreground">{opportunity.organization}</p>
-          </div>
+        <div>
+          <p className="text-lg font-semibold leading-snug tracking-tight">{opportunity.event_name}</p>
+          <p className="mt-1 text-foreground/70">{opportunity.organization}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {opportunity.duration ? (
@@ -50,7 +46,7 @@ export function VolunteerOpportunityCard({
 
       {opportunity.description ? <p>{opportunity.description}</p> : null}
 
-      <dl className="grid gap-1 text-muted-foreground">
+      <dl className="grid gap-1 text-foreground/75">
         {opportunity.age_requirement ? (
           <div>
             <dt className="inline font-medium text-foreground">

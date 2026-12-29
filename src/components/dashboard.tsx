@@ -16,7 +16,6 @@ import { FencingSchedulePanel } from "~/components/fencing-schedule-panel";
 import { NacSwitcher } from "~/components/nac-switcher";
 import { OpportunityFilters } from "~/components/opportunity-filters";
 import { PlanStatusPanel } from "~/components/plan-status-panel";
-import { CityPhoto, SitePhoto } from "~/components/site-photo";
 import { StatCardRow } from "~/components/stat-card-row";
 import { Button } from "~/components/ui/button";
 import { VolunteerOpportunityCard } from "~/components/volunteer-opportunity-card";
@@ -36,7 +35,6 @@ import {
   type Trip,
   todayDateString,
 } from "~/lib/trips";
-import { cn } from "~/lib/utils";
 import {
   type QualificationFilter,
   VOLUNTEER_OPPORTUNITY_COLUMNS,
@@ -58,35 +56,11 @@ function resolveSelectedNacName(
   return (upcomingNac ?? NAC_OPTIONS[NAC_OPTIONS.length - 1]).name;
 }
 
-const BENEFITS = [
-  {
-    icon: MapPin,
-    tone: "sky",
-    photo: "donations",
-    title: "Opportunities near the venue",
-    body: "Browse volunteer events sorted by distance from your tournament.",
-  },
-  {
-    icon: CalendarCheck,
-    tone: "emerald",
-    photo: "fencing",
-    title: "Fits your fencing schedule",
-    body: "Add your bouts and free days so service never clashes with fencing.",
-  },
-  {
-    icon: Clock,
-    tone: "violet",
-    photo: "support",
-    title: "Track your service hours",
-    body: "Save plans, log hours after the trip, and get them confirmed.",
-  },
-] as const;
-
-const BENEFIT_STYLES = {
-  sky: "bg-tone-sky/10 border-tone-sky/30 [&_span]:bg-tone-sky",
-  emerald: "bg-navy/10 border-navy/30 [&_span]:bg-navy",
-  violet: "bg-brand/10 border-brand/30 [&_span]:bg-brand",
-} as const;
+const STEPS = [
+  { icon: CalendarCheck, title: "Add your dates", body: "Mark the days you’re free between bouts." },
+  { icon: MapPin, title: "Find a shift", body: "Compare nearby options and sign up with the host." },
+  { icon: Clock, title: "Log your hours", body: "Record your time after you volunteer." },
+];
 
 function EmptyNote({
   icon: Icon,
@@ -155,91 +129,68 @@ export async function Dashboard({
           }
         />
 
-        <div className="flex flex-col items-center gap-5 rounded-2xl border-2 border-brand/30 bg-linear-to-b from-brand/10 to-brand/5 px-6 py-12 text-center">
-          <p className="text-xl font-semibold tracking-tight sm:text-2xl">
-            You haven't planned a trip for {nacInfo?.name ?? selectedNacName}{" "}
-            yet.
-          </p>
-          <p className="max-w-md text-muted-foreground">
-            Plan your trip to find volunteer opportunities near the tournament.
-          </p>
-          {catalogCount ? (
-            <span className="rounded-full bg-tone-emerald/15 px-4 py-1.5 text-sm font-semibold text-tone-emerald">
-              {catalogCount} volunteer{" "}
-              {catalogCount === 1 ? "opportunity" : "opportunities"} waiting
-            </span>
-          ) : null}
-          <Button
-            asChild
-            variant="cta"
-            size="cta"
-            className="h-auto max-w-full whitespace-normal text-center transition-transform hover:scale-105"
-          >
-            <Link
-              href={`/trips/new?nac=${encodeURIComponent(selectedNacName)}`}
-            >
-              Find Volunteer Opportunities &amp; Plan This Trip
-              <ArrowRight className="size-5" />
+        <section className="flex flex-col gap-5 rounded-2xl border bg-card p-5 shadow-xs sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Plan your time off the strip</h2>
+            <p className="mt-1 text-sm leading-relaxed text-foreground/70">
+              {catalogCount
+                ? `Choose your free days to explore ${catalogCount} local ${catalogCount === 1 ? "opportunity" : "opportunities"}.`
+                : "Choose your free days to plan volunteering around your bouts."}
+            </p>
+          </div>
+          <Button asChild variant="cta" size="cta" className="shrink-0 self-start lg:self-center">
+            <Link href={`/trips/new?nac=${encodeURIComponent(selectedNacName)}`}>
+              Plan this trip <ArrowRight aria-hidden />
             </Link>
           </Button>
+        </section>
+
+        <div className="grid items-start gap-6 xl:grid-cols-[1.5fr_1fr]">
+          <section>
+            <h2 className="mb-4 text-lg font-semibold tracking-tight">Upcoming tournaments</h2>
+            <div className="divide-y overflow-hidden rounded-2xl border bg-card">
+              {NAC_OPTIONS.filter((nac) => nac.endDate >= today).map((nac) => (
+                <Link
+                  key={nac.name}
+                  href={`/?nac=${encodeURIComponent(nac.name)}`}
+                  aria-current={nac.name === selectedNacName ? "true" : undefined}
+                  className="flex items-center gap-4 p-5 hover:bg-muted aria-current:bg-brand/5"
+                >
+                  <CalendarDays aria-hidden className="size-5 shrink-0 text-brand" />
+                  <div className="flex-1">
+                    <p className="font-semibold">{nac.city}</p>
+                    <p className="mt-1 text-sm text-foreground/75">{nac.name}</p>
+                    <p className="mt-1 text-sm text-foreground/75">
+                      {formatDateShort(nac.startDate)} – {formatDateShort(nac.endDate)}
+                    </p>
+                  </div>
+                  {nac.name === selectedNacName ? (
+                    <span className="text-xs font-semibold text-brand">Selected</span>
+                  ) : (
+                    <ArrowRight aria-hidden className="size-4 shrink-0" />
+                  )}
+                </Link>
+              ))}
+              {!NAC_OPTIONS.some((nac) => nac.endDate >= today) && (
+                <p className="p-5 text-sm">No upcoming tournaments listed yet.</p>
+              )}
+            </div>
+          </section>
+          <section>
+            <h2 className="mb-4 text-lg font-semibold tracking-tight">How it works</h2>
+            <ol className="space-y-5 rounded-2xl border bg-card p-5">
+              {STEPS.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="flex gap-3 text-sm">
+                  <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground/70" />
+                  <div>
+                    <p className="font-semibold">{title}</p>
+                    <p className="mt-1 text-foreground/70">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold tracking-tight">
-            What you'll get
-          </h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {BENEFITS.map(({ icon: Icon, tone, photo, title, body }) => (
-              <div
-                key={title}
-                className={`flex flex-col gap-3 overflow-hidden rounded-xl border p-5 ${BENEFIT_STYLES[tone]}`}
-              >
-                <SitePhoto
-                  photo={photo}
-                  className="relative -mx-5 -mt-5 block h-32"
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                />
-                <span className="relative -mt-9 flex size-10 items-center justify-center rounded-xl text-white shadow-sm">
-                  <Icon className="size-5" />
-                </span>
-                <p className="font-semibold">{title}</p>
-                <p className="text-sm text-muted-foreground">{body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold tracking-tight">
-            Upcoming tournaments
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {NAC_OPTIONS.filter((nac) => nac.endDate >= today).map((nac) => (
-              <Link
-                key={nac.name}
-                href={`/?nac=${encodeURIComponent(nac.name)}`}
-                className={cn(
-                  "flex flex-col gap-1 overflow-hidden rounded-xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
-                  nac.name === selectedNacName
-                    ? "border-brand ring-2 ring-brand/20"
-                    : "border-border",
-                )}
-              >
-                <CityPhoto city={nac.city} className="relative -mx-4 -mt-4 mb-3 block h-28" />
-                <p className="font-semibold">{nac.name}</p>
-                <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <MapPin className="size-3.5" />
-                  {nac.city}
-                </p>
-                <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <CalendarDays className="size-3.5" />
-                  {formatDateShort(nac.startDate)} –{" "}
-                  {formatDateShort(nac.endDate)}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
       </main>
     );
   }
@@ -308,9 +259,9 @@ export async function Dashboard({
 
       <StatCardRow stats={stats} />
 
-      <div className="flex flex-col gap-6 lg:flex-row">
+      <div className="flex flex-col gap-6 xl:flex-row">
         <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
             <span className="h-5 w-1.5 rounded-full bg-brand" />
             Recommended opportunities
           </h2>
@@ -347,7 +298,7 @@ export async function Dashboard({
           )}
         </div>
 
-        <div className="flex w-full flex-col gap-6 lg:w-80 lg:shrink-0">
+        <div className="flex w-full flex-col gap-6 xl:w-80 xl:shrink-0">
           <FencingSchedulePanel
             tripId={selectedTrip.id}
             entries={(scheduleEntries ?? []) as FencingScheduleEntry[]}

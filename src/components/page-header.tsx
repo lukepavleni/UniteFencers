@@ -10,7 +10,7 @@ export function PageHeader({
   actions,
 }: {
   icon: LucideIcon;
-  photo?: "travel" | "service";
+  photo?: "travel" | "fencing";
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -27,12 +27,12 @@ export function PageHeader({
       />
       {photo && (
         <>
-          <SitePhoto photo={photo} className="absolute inset-0" sizes="100vw" />
-          <div aria-hidden className="absolute inset-0 bg-linear-to-r from-navy via-navy/80 to-navy/35" />
+          <SitePhoto photo={photo} className="absolute inset-0 sm:left-1/4 [&_img]:object-[50%_40%]" sizes="100vw" />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-r from-navy from-25% via-navy/80 to-navy/20" />
         </>
       )}
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
+        <div className={photo ? "flex min-h-32 max-w-lg items-center gap-4" : "flex items-center gap-4"}>
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
             <Icon className="size-6" />
           </span>

@@ -20,15 +20,14 @@ export function FencingSchedulePanel({
     );
 
   return (
-    <Card className="overflow-hidden border-t-4 border-t-tone-sky">
+    <Card className="overflow-hidden rounded-2xl shadow-xs">
       <CardHeader>
         <CardTitle className="text-base">Your fencing schedule</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         {sorted.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            You haven't added your fencing schedule yet — add the dates and
-            times you're fencing so you can plan volunteering around them.
+            Add your bouts to see when you’re free to volunteer.
           </p>
         ) : (
           <ul className="flex flex-col gap-2 text-sm">

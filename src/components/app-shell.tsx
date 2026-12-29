@@ -15,9 +15,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="mx-auto flex max-w-[90rem] gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      <AppSidebar />
-      <div className="min-w-0 flex-1">{children}</div>
+    <div className="min-h-[calc(100svh-3.5rem)] bg-slate-50 dark:bg-background">
+      <div className="mx-auto flex max-w-[90rem] gap-5 px-4 py-3 sm:px-6 lg:gap-8 lg:px-8 lg:py-5">
+        <AppSidebar />
+        <div className="min-w-0 flex-1">{children}</div>
+      </div>
     </div>
   );
 }
