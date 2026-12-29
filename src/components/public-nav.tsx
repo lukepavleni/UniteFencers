@@ -10,7 +10,7 @@ const pages = [
   ["/", "Home"],
   ["/explore", "Explore"],
   ["/mission", "Our Mission"],
-  ["/about-luke", "About Us"],
+  ["/about-luke", "About Luke"],
 ] as const;
 
 export function PublicNav() {

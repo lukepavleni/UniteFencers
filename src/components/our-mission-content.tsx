@@ -1,29 +1,7 @@
-import { Handshake, Heart, HeartHandshake, Users } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
+import Link from "next/link";
+import { ListingSummary } from "~/components/listing-summary";
 import { PageHeader } from "~/components/page-header";
-
-const PILLARS = [
-  {
-    icon: Users,
-    title: "Connect",
-    body: "Discover local organizations near your tournament.",
-    style: "border-tone-sky/30 bg-tone-sky/10",
-    chip: "bg-tone-sky",
-  },
-  {
-    icon: Handshake,
-    title: "Contribute",
-    body: "Turn downtime into meaningful community service.",
-    style: "border-tone-emerald/30 bg-tone-emerald/10",
-    chip: "bg-tone-emerald",
-  },
-  {
-    icon: Heart,
-    title: "Give Back",
-    body: "Support the communities that welcome us.",
-    style: "border-brand/30 bg-brand/10",
-    chip: "bg-brand",
-  },
-];
 
 export function OurMissionContent() {
   return (
@@ -31,54 +9,28 @@ export function OurMissionContent() {
       <PageHeader
         icon={HeartHandshake}
         title="Our Mission"
-        description="Connecting Fencers With the Communities They Visit"
+        description="Helping fencers volunteer in the cities where they compete"
       />
-
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 leading-relaxed shadow-sm sm:p-8">
-        <p>
-          Every year, thousands of fencers travel across the country to compete
-          in national tournaments. Between competition days, many athletes have
-          free time that could be spent supporting local communities.
-        </p>
-        <p>
-          UniteFencers makes it easier for athletes to discover volunteer
-          opportunities near their tournament venues, connect with local
-          nonprofit organizations and find opportunities that fit their
-          competition schedules.
-        </p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        {PILLARS.map((pillar) => (
-          <div
-            key={pillar.title}
-            className={`flex flex-col gap-3 rounded-xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md ${pillar.style}`}
-          >
-            <span
-              className={`flex size-11 items-center justify-center rounded-xl text-white shadow-sm ${pillar.chip}`}
-            >
-              <pillar.icon className="size-5" />
-            </span>
-            <p className="text-lg font-semibold">{pillar.title}</p>
-            <p className="text-sm text-muted-foreground">{pillar.body}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex flex-col gap-4 rounded-2xl border border-tone-violet/30 bg-tone-violet/10 p-6 shadow-sm sm:p-8">
-        <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl">
-          <span className="h-6 w-1.5 rounded-full bg-tone-violet" />
-          Why It Matters
+      <section className="space-y-4 rounded-2xl border border-border bg-card p-6 leading-7 shadow-sm sm:p-8">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+          What can I do on the day I’m not fencing?
         </h2>
-        <p className="leading-relaxed">
-          Fencing brings athletes to cities they might otherwise never visit.
-          Each trip presents an opportunity to meet new people, support local
-          causes and build connections beyond the fencing community.
+        <p className="max-w-prose">
+          I built UniteFencers to help fencers and families find local
+          organizations that need volunteers near a tournament venue. A free
+          morning on a North American Cup (NAC) weekend might be enough to
+          pack groceries at a food bank or sort donations at a shelter.
         </p>
-        <p className="font-semibold">
-          We want to make giving back a natural part of every fencing trip.
+        <p className="max-w-prose">
+          Choose your tournament to compare listings. Look for a time that
+          fits your travel plans, check whether you need an adult with you
+          and confirm the shift directly with the organization.
         </p>
-      </div>
+        <Link href="/about-luke" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+          Read my story <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </section>
+      <ListingSummary />
     </div>
   );
 }

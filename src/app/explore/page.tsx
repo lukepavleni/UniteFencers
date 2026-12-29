@@ -6,10 +6,10 @@ import { OpportunityBrowser } from "~/components/opportunity-browser";
 import { PageHeader } from "~/components/page-header";
 import { getCurrentUser } from "~/lib/auth";
 import { opportunityId } from "~/lib/opportunity-return";
+import { publicSignupUrl } from "~/lib/public-listings";
 import { createClient } from "~/lib/supabase/server";
 import { todayDateString } from "~/lib/trips";
 import {
-  extractEventDateRange,
   VOLUNTEER_OPPORTUNITY_COLUMNS,
   type VolunteerOpportunity,
 } from "~/lib/volunteer-opportunities";
@@ -72,10 +72,8 @@ async function Catalog({
 
   // Keep signup links out of the guest page, including its serialized props.
   const listings = (data as VolunteerOpportunity[]).flatMap((row) => {
-    const url = row.signup_url?.trim();
-    if (!url || !/^https?:\/\//i.test(url) || !URL.canParse(url)) return [];
-    const window = extractEventDateRange(row.event_date_time);
-    if (window && window.end < today) return [];
+    const url = publicSignupUrl(row, today);
+    if (!url) return [];
     return [{ ...row, signup_url: user ? url : null }];
   });
   const requested = opportunityId(params.opportunity);

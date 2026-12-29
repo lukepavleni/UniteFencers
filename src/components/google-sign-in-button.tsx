@@ -50,6 +50,7 @@ export function GoogleSignInButton({
   const [pending, startTransition] = useTransition();
   const [fallback, setFallback] = useState(false);
   const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (window.location.hostname.endsWith(".vercel.app")) {
@@ -57,10 +58,20 @@ export function GoogleSignInButton({
       return;
     }
     setReady(true);
-    const timer = window.setTimeout(() => {
-      if (!buttonRef.current?.querySelector("iframe")) setFallback(true);
-    }, 6000);
-    return () => window.clearTimeout(timer);
+    const container = buttonRef.current;
+    if (!container) return;
+    const timer = window.setTimeout(() => setFallback(true), 6000);
+    const observer = new ResizeObserver(() => {
+      if (container.offsetHeight < 24 || !container.querySelector("iframe")) return;
+      window.clearTimeout(timer);
+      setVisible(true);
+      observer.disconnect();
+    });
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   if (fallback) {
@@ -113,8 +124,12 @@ export function GoogleSignInButton({
   }
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      {!ready && <span role="status" className="text-sm">Loading Google…</span>}
+    <div className="relative flex min-h-10 w-full items-center justify-center">
+      {!visible && (
+        <span role="status" className="pointer-events-none absolute text-sm text-muted-foreground">
+          Loading Google…
+        </span>
+      )}
       {ready && <Script
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"

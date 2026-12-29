@@ -1,53 +1,35 @@
 import {
   ArrowRight,
-  CalendarCheck,
-  Clock,
   Heart,
   MapPin,
   Search,
 } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { ListingSummary } from "~/components/listing-summary";
 import { Button } from "~/components/ui/button";
 
 const steps = [
   {
     icon: MapPin,
     title: "Find your tournament",
-    description: "See what's nearby.",
+    description: "Choose the city where you’re competing.",
     card: "border-tone-sky/30 bg-tone-sky/10",
     chip: "bg-tone-sky",
   },
   {
     icon: Search,
     title: "Browse opportunities",
-    description: "Pick a time that fits your schedule.",
+    description: "Compare shift times and age requirements.",
     card: "border-navy/30 bg-navy/10",
     chip: "bg-navy",
   },
   {
     icon: Heart,
     title: "Sign up and help out",
-    description: "Register with the local organization.",
+    description: "Register with the host, then log your hours.",
     card: "border-brand/30 bg-brand/10",
     chip: "bg-brand",
-  },
-];
-
-const highlights = [
-  {
-    icon: MapPin,
-    label: "Opportunities near NACs",
-    style: "border-tone-sky/30 bg-tone-sky/10 text-tone-sky",
-  },
-  {
-    icon: CalendarCheck,
-    label: "Fits around your bouts",
-    style: "border-navy/30 bg-navy/10 text-navy",
-  },
-  {
-    icon: Clock,
-    label: "Track your service hours",
-    style: "border-brand/30 bg-brand/10 text-brand",
   },
 ];
 
@@ -85,17 +67,11 @@ export function MarketingPage() {
         </div>
       </section>
 
-      <section className="grid gap-4 py-6 sm:grid-cols-3">
-        {highlights.map((item) => (
-          <div
-            key={item.label}
-            className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold ${item.style}`}
-          >
-            <item.icon className="size-5 shrink-0" />
-            {item.label}
-          </div>
-        ))}
-      </section>
+      <div className="pt-6">
+        <Suspense fallback={null}>
+          <ListingSummary />
+        </Suspense>
+      </div>
 
       <section className="pt-10 pb-10 sm:pt-12 sm:pb-12">
         <div className="flex flex-col gap-6">
