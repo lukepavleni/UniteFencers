@@ -17,6 +17,20 @@ export async function GET(request: NextRequest) {
   const type = searchParams.get("type") as EmailOtpType | null;
   const code = searchParams.get("code");
   const jar = await cookies();
+  const google = jar.get("uf_google_pending")?.value;
+  if (google && !type && (code || searchParams.has("error"))) {
+    const id = opportunityId(google);
+    jar.delete("uf_google_pending");
+    if (code && !searchParams.has("error")) {
+      const client = await createClient();
+      const { data, error } = await client.auth.exchangeCodeForSession(code);
+      if (!error && data.session) redirect(afterAuth(id));
+    }
+    redirectWithMessage(
+      withOpportunity("/login", id),
+      "Google sign-in wasn’t completed. Please try again in this browser.",
+    );
+  }
   const pending = jar.get("uf_recovery_pending")?.value;
   if (type === "recovery" || (pending && !type && (code || searchParams.has("error")))) {
     return finishRecovery(code, type === "recovery" ? token_hash : null, pending);

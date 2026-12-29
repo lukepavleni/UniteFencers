@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import Script from "next/script";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { openGoogle } from "~/app/auth/google";
+import { Button } from "~/components/ui/button";
 import { env } from "~/env";
 import { afterAuth } from "~/lib/opportunity-return";
 import { createClient } from "~/lib/supabase/client";
@@ -45,6 +47,38 @@ export function GoogleSignInButton({
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
 
+  const [pending, startTransition] = useTransition();
+  const [fallback, setFallback] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (window.location.hostname.endsWith(".vercel.app")) {
+      setFallback(true);
+      return;
+    }
+    setReady(true);
+    const timer = window.setTimeout(() => {
+      if (!buttonRef.current?.querySelector("iframe")) setFallback(true);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (fallback) {
+    return (
+      <div className="flex flex-col gap-2">
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <Button
+          type="button"
+          variant="outline"
+          disabled={pending}
+          onClick={() => startTransition(() => openGoogle(opportunity))}
+        >
+          {pending ? "Opening Google…" : text === "signup_with" ? "Sign up with Google" : "Sign in with Google"}
+        </Button>
+      </div>
+    );
+  }
+
   function handleScriptLoad() {
     if (!buttonRef.current || !window.google) return;
 
@@ -59,7 +93,8 @@ export function GoogleSignInButton({
         });
 
         if (signInError) {
-          setError(signInError.message);
+          setError("Google sign-in didn’t finish. Try again using the button below.");
+          setFallback(true);
           return;
         }
 
@@ -79,13 +114,14 @@ export function GoogleSignInButton({
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <Script
+      {!ready && <span role="status" className="text-sm">Loading Google…</span>}
+      {ready && <Script
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"
         onReady={handleScriptLoad}
-      />
+        onError={() => setFallback(true)}
+      />}
       <div ref={buttonRef} className="flex w-full justify-center" />
-      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

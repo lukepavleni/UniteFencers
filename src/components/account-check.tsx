@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, type ReactNode, useEffect, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useState, useTransition } from "react";
+import { openGoogle } from "~/app/auth/google";
 import { Button } from "~/components/ui/button";
 import { Label } from "~/components/ui/label";
 import { Select } from "~/components/ui/select";
@@ -39,6 +40,7 @@ export function AccountCheck({
   children: ReactNode;
   googleOnly?: boolean;
 }) {
+  const [pending, startTransition] = useTransition();
   const [group, setGroup] = useState("");
   const [step, setStep] = useState<"age" | "browse" | "ready">("age");
 
@@ -66,7 +68,12 @@ export function AccountCheck({
       return;
     }
     const data = new FormData(event.currentTarget);
-    if (canCreateAccount(group, data.has("permission"))) setStep("ready");
+    if (!canCreateAccount(group, data.has("permission"))) return;
+    if (googleOnly && window.location.hostname.endsWith(".vercel.app")) {
+      startTransition(() => openGoogle(opportunity));
+      return;
+    }
+    setStep("ready");
   }
 
   if (step === "browse") {
@@ -129,7 +136,9 @@ export function AccountCheck({
           I have permission from my parent or guardian to use UniteFencers.
         </label>
       )}
-      <Button type="submit">Continue</Button>
+      <Button type="submit" disabled={pending}>
+        {pending ? "Opening Google…" : googleOnly ? "Continue with Google" : "Continue"}
+      </Button>
       <AccountNotice />
     </form>
   );
@@ -137,9 +146,13 @@ export function AccountCheck({
   if (!googleOnly) return check;
   return (
     <details className="group">
-      <summary className="cursor-pointer rounded-md border border-input p-2 text-center text-sm font-medium group-open:mb-4">
-        Sign in with Google
+      <summary className="cursor-pointer list-none rounded-md border border-input p-2 text-center text-sm font-medium hover:bg-muted group-open:mb-3">
+        <span className="group-open:hidden">Sign in with Google</span>
+        <span className="hidden group-open:inline">Cancel Google sign-in</span>
       </summary>
+      <p className="mb-4 text-sm leading-5 text-muted-foreground">
+        Google can also create a new account. We check your age before opening Google.
+      </p>
       {check}
     </details>
   );

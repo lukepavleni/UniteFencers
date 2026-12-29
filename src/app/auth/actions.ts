@@ -28,6 +28,7 @@ export async function requestReset(form: FormData) {
     redirect(retry("unavailable"));
   }
   // Keep the response identical for unknown, existing and throttled emails.
+  if (jar.get("uf_google_pending")?.value) jar.delete("uf_google_pending");
   jar.set("uf_recovery_pending", id ?? "pending", {
     ...recoveryCookie,
     path: "/",

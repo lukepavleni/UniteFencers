@@ -29,6 +29,8 @@ export default async function LoginPage({
         </p>
       )}
 
+      {message && <p role="alert" className="text-sm text-destructive">{message}</p>}
+
       <AccountCheck opportunity={id} googleOnly>
         <GoogleSignInButton opportunity={id} />
       </AccountCheck>
@@ -74,7 +76,6 @@ export default async function LoginPage({
             Remember me
           </Label>
         </div>
-        {message && <p className="text-sm text-destructive">{message}</p>}
         <Button type="submit">Sign in</Button>
       </form>
 
