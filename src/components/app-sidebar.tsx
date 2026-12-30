@@ -3,7 +3,7 @@
 import { Clock, Compass, Heart, Home, MapPin, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SitePhoto } from "~/components/site-photo";
+import { SidebarArt } from "~/components/sidebar-art";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 
@@ -20,7 +20,7 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-44 shrink-0 flex-col gap-1.5 self-start py-4 md:flex lg:w-52">
+    <aside className="hidden w-44 shrink-0 flex-col gap-1.5 self-stretch py-4 md:flex lg:w-52">
       {NAV_ITEMS.map((item) => {
         const isActive =
           item.href === "/"
@@ -44,15 +44,7 @@ export function AppSidebar() {
           </Button>
         );
       })}
-      {(pathname === "/" || pathname === "/trips" || pathname === "/explore") && (
-        <div aria-hidden className="pointer-events-none relative mt-6 h-72 overflow-hidden [mask-image:radial-gradient(ellipse_closest-side,black_38%,transparent_100%)]">
-          <SitePhoto
-            photo="fencing"
-            sizes="320px"
-            className="absolute -inset-x-12 inset-y-0 opacity-45 mix-blend-multiply grayscale dark:mix-blend-screen dark:opacity-25"
-          />
-        </div>
-      )}
+      <SidebarArt pathname={pathname} />
     </aside>
   );
 }

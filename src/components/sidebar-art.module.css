@@ -1,0 +1,29 @@
+.rail {
+  container-type: size;
+  flex: 1 0 auto;
+  margin-top: 1.5rem;
+  pointer-events: none;
+}
+
+.print {
+  position: relative;
+  overflow: hidden;
+  height: 18rem;
+  mask-image: radial-gradient(ellipse closest-side, black 38%, transparent 100%);
+}
+
+.rail .print {
+  height: min(100%, 18rem);
+}
+
+/* Artwork follows the height of the page without making short pages scroll. */
+.rail .print + .print {
+  display: none;
+}
+
+@container (min-height: 44rem) {
+  .rail .print + .print {
+    display: block;
+    margin-top: clamp(4rem, 15cqh, 14rem);
+  }
+}
